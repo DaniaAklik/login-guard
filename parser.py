@@ -4,7 +4,7 @@ import sys
 from dataclasses import dataclass
 from datetime import datetime
 
-
+# store the information extracted from each login attempt as an object
 @dataclass
 class LoginEvent:
     time: datetime
@@ -12,15 +12,13 @@ class LoginEvent:
     ip: str
     success: bool
 
-
+# match the failed SSH login attempt 
 FAILED = re.compile(
     r"^(?P<time>\S+) \S+ sshd(?:-session)?\[\d+\]: "
     r"Failed password for (?:invalid user )?(?P<user>.*) "
     r"from (?P<ip>\S+) port \d+ ssh2$"
 )
-
-# It must match both "Accepted password for ..." and "Accepted publickey for ..."
-# Publickey lines have extra text after "ssh2", so they can't end in ssh2$
+# match successful password and public-key login
 ACCEPTED = re.compile(
     r"^(?P<time>\S+) \S+ sshd(?:-session)?\[\d+\]: "
     r"Accepted (?:password|publickey) for (?P<user>.*) "
@@ -41,7 +39,7 @@ def parse_line(line: str) -> LoginEvent | None:
             success=False,
         )
 
-    # TODO (you): do the same for ACCEPTED, with success=True
+    # checks for successful login attempts
     match = ACCEPTED.match(line)
     if match:
         return LoginEvent(
