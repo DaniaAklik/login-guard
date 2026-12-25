@@ -1,16 +1,24 @@
-from collections import Counter
+from collections import defaultdict
+from datetime import timedelta
 
 from parser import parse_line
 
 MAX_failures = 5
-failures = Counter()
+WINDOW = timedelta(minutes=10)
+
+recent = defaultdict(list)
+alerted = set()
 
 with open("sample_auth.log", encoding="utf-8") as log:
     for line in log:
         event = parse_line(line)
         if event and not event.success:
-            failures[event.ip] +=1
+            times = recent[event.ip]
+            times.append(event.time)
 
-for ip, count in failures.items():
-    if count >= MAX_failures:
-        print(f"ALERT: {ip} failed {count} times")
+            while event.time - times[0] > WINDOW:
+                times.pop(0)
+
+            if len(times) >= MAX_failures and event.ip not in alerted:
+                print(f"ALERT: {event.ip} failed {len(times)} times within {WINDOW}")
+                alerted.add(event.ip)
