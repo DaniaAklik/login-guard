@@ -31,3 +31,5 @@ with open("sample_auth.log", encoding="utf-8") as log:
             if len(users[event.ip]) >= MAX_users and event.ip not in user_alerted:
                 print(f"ALERT: {event.ip} tried {len(users[event.ip])} different usernames")
                 user_alerted.add(event.ip)
+        if event and event.success and event.ip in alerted:
+            print(f"CRITICAL: {event.ip} logged in as {event.user} after an attack!")
