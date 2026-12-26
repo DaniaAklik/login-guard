@@ -38,6 +38,12 @@ CRITICAL: [2026-12-25 12:20:36+02:00] 203.0.113.77 logged in as backup after an 
 
 The sample log is made up. It contains no real IPs or users.
 
+## Tested on a real server
+
+I attacked my own Ubuntu 24.04 server with wrong passwords and ran login-guard on its log.
+At first it missed the attack, because Linux shortens identical lines to
+"message repeated 2 times". I fixed that and added a test for it.
+
 ## Limits
 
 - A patient attacker who waits a few minutes between attempts can avoid the 10-minute rule.

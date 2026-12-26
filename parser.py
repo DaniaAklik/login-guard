@@ -51,6 +51,22 @@ def parse_line(line: str) -> LoginEvent | None:
 
     return None
 
+REPEATED = re.compile(
+    r"^(?P<start>.*?: )message repeated (?P<count>\d+) times: \[ (?P<message>.*)\]$"
+)
+
+
+def expand(lines):
+    """Turn 'message repeated 2 times' back into 2 normal lines."""
+    result = []
+    for line in lines:
+        match = REPEATED.match(line.strip())
+        if match:
+            for _ in range(int(match["count"])):
+                result.append(match["start"] + match["message"])
+        else:
+            result.append(line)
+    return result
 
 if __name__ == "__main__":
     with open(sys.argv[1], encoding="utf-8", errors="replace") as log:

@@ -2,7 +2,7 @@ import sys
 from collections import defaultdict
 from datetime import timedelta
 
-from parser import parse_line
+from parser import expand, parse_line
 
 MAX_failures = 5
 WINDOW = timedelta(minutes=10)
@@ -17,7 +17,7 @@ def detect(lines):
     users = defaultdict(set)
     user_alerted = set()
 
-    for line in lines:
+    for line in expand(lines):
         event = parse_line(line)
         if event and not event.success:
             times = recent[event.ip]
