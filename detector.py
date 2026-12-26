@@ -1,3 +1,4 @@
+import sys
 from collections import defaultdict
 from datetime import timedelta
 
@@ -12,7 +13,7 @@ MAX_users = 4
 users = defaultdict(set)
 user_alerted = set()
 
-with open("sample_auth.log", encoding="utf-8") as log:
+with open(sys.argv[1], encoding="utf-8") as log:
     for line in log:
         event = parse_line(line)
         if event and not event.success:
@@ -32,4 +33,4 @@ with open("sample_auth.log", encoding="utf-8") as log:
                 print(f"ALERT: {event.ip} tried {len(users[event.ip])} different usernames")
                 user_alerted.add(event.ip)
         if event and event.success and event.ip in alerted:
-            print(f"CRITICAL: {event.ip} logged in as {event.user} after an attack!")
+            print(f"CRITICAL: [{event.time}] {event.ip} logged in as {event.user} after an attack!")
