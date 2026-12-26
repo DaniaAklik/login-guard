@@ -13,6 +13,10 @@ MAX_users = 4
 users = defaultdict(set)
 user_alerted = set()
 
+if len(sys.argv) !=2:
+    print("Usage: python detector.py <log file>")
+    sys.exit(1)
+
 with open(sys.argv[1], encoding="utf-8") as log:
     for line in log:
         event = parse_line(line)
