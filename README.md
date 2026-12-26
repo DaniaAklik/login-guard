@@ -1,4 +1,5 @@
 # login-guard
+![Tests](https://github.com/DaniaAklik/login-guard/actions/workflows/tests.yml/badge.svg)
 
 A Python tool that reads SSH login logs and warns you about attacks.
 
