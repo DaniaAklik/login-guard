@@ -1,0 +1,29 @@
+2026-12-25T09:02:11+02:00 webserver sshd[4101]: Accepted publickey for taher from 192.0.2.10 port 50122 ssh2: ED25519 SHA256:exampleexampleexample
+2026-12-25T09:15:40+02:00 webserver sshd[4102]: Failed password for taher from 192.0.2.10 port 50188 ssh2
+2026-12-25T09:15:47+02:00 webserver sshd[4103]: Accepted password for taher from 192.0.2.10 port 50188 ssh2
+2026-12-25T10:30:00+02:00 webserver sshd[4104]: Failed password for root from 203.0.113.50 port 41000 ssh2
+2026-12-25T10:30:04+02:00 webserver sshd[4105]: Failed password for root from 203.0.113.50 port 41001 ssh2
+2026-12-25T10:30:08+02:00 webserver sshd[4106]: Failed password for root from 203.0.113.50 port 41002 ssh2
+2026-12-25T10:30:12+02:00 webserver sshd[4107]: Failed password for root from 203.0.113.50 port 41003 ssh2
+2026-12-25T10:30:16+02:00 webserver sshd[4108]: Failed password for root from 203.0.113.50 port 41004 ssh2
+2026-12-25T10:30:20+02:00 webserver sshd[4109]: Failed password for root from 203.0.113.50 port 41005 ssh2
+2026-12-25T10:30:24+02:00 webserver sshd[4110]: Failed password for root from 203.0.113.50 port 41006 ssh2
+2026-12-25T10:30:28+02:00 webserver sshd[4111]: Failed password for root from 203.0.113.50 port 41007 ssh2
+2026-12-25T11:05:00+02:00 webserver sshd[4112]: Failed password for invalid user admin from 198.51.100.23 port 52000 ssh2
+2026-12-25T11:05:05+02:00 webserver sshd[4113]: Failed password for invalid user oracle from 198.51.100.23 port 52001 ssh2
+2026-12-25T11:05:10+02:00 webserver sshd[4114]: Failed password for invalid user test from 198.51.100.23 port 52002 ssh2
+2026-12-25T11:05:15+02:00 webserver sshd[4115]: Failed password for invalid user ubuntu from 198.51.100.23 port 52003 ssh2
+2026-12-25T11:05:20+02:00 webserver sshd[4116]: Failed password for invalid user postgres from 198.51.100.23 port 52004 ssh2
+2026-12-25T11:05:25+02:00 webserver sshd[4117]: Failed password for invalid user maria from 198.51.100.23 port 52005 ssh2
+2026-12-25T12:20:00+02:00 webserver sshd[4118]: Failed password for backup from 203.0.113.77 port 33000 ssh2
+2026-12-25T12:20:06+02:00 webserver sshd[4119]: Failed password for backup from 203.0.113.77 port 33001 ssh2
+2026-12-25T12:20:12+02:00 webserver sshd[4120]: Failed password for backup from 203.0.113.77 port 33002 ssh2
+2026-12-25T12:20:18+02:00 webserver sshd[4121]: Failed password for backup from 203.0.113.77 port 33003 ssh2
+2026-12-25T12:20:24+02:00 webserver sshd[4122]: Failed password for backup from 203.0.113.77 port 33004 ssh2
+2026-12-25T12:20:36+02:00 webserver sshd[4123]: Accepted password for backup from 203.0.113.77 port 33005 ssh2
+2026-12-25T12:25:00+02:00 webserver sshd[4124]: Connection closed by 203.0.113.77 port 33005
+2026-12-25T13:00:00+02:00 webserver sshd[4201]: Failed password for maria from 192.0.2.44 port 50301 ssh2
+2026-12-25T14:00:00+02:00 webserver sshd[4202]: Failed password for maria from 192.0.2.44 port 50302 ssh2
+2026-12-25T15:00:00+02:00 webserver sshd[4203]: Failed password for maria from 192.0.2.44 port 50303 ssh2
+2026-12-25T16:00:00+02:00 webserver sshd[4204]: Failed password for maria from 192.0.2.44 port 50304 ssh2
+2026-12-25T17:00:00+02:00 webserver sshd[4205]: Failed password for maria from 192.0.2.44 port 50305 ssh2

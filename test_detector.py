@@ -36,5 +36,5 @@ def test_slow_user_is_not_an_attack():
 
 def test_repeated_message_is_counted():
     first = failed("10:00:00")
-    repeated = "2026-12-25T10:00:10+02:00 webserver sshd[1]: message repeated 5 times: [ Failed password for root from 203.0.113.50 port 41000 ssh2]"
+    repeated = "2026-12-25T10:00:10+02:00 webserver sshd[1]: message repeated 4 times: [ Failed password for root from 203.0.113.50 port 41000 ssh2]"
     assert len(detect([first, repeated])) == 1

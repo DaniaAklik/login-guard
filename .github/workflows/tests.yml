@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: "3.14"
       - run: python -m pip install pytest
-      - run: python -m python -m pytest
+      - run: python -m pytest
